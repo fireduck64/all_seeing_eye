@@ -423,6 +423,7 @@ public class ElectrumTracker extends Thread
       {
          JSONObject obj = new JSONObject();
          obj.put("id", "ka-" + System.currentTimeMillis());
+         obj.put("jsonrpc", "2.0");
          obj.put("method","server.donation_address");
          JSONArray arr = new JSONArray();
          obj.put("params", arr);
@@ -529,6 +530,7 @@ public class ElectrumTracker extends Thread
       {
         JSONObject obj = new JSONObject();
         obj.put("id", 0);
+        obj.put("jsonrpc", "2.0");
         obj.put("method","server.version");
         JSONArray arr = new JSONArray();
         arr.put("all_seeing_eye");
@@ -574,6 +576,7 @@ public class ElectrumTracker extends Thread
       {
         JSONObject obj = new JSONObject();
         obj.put("id", "block");
+        obj.put("jsonrpc", "2.0");
         obj.put("method","blockchain.headers.subscribe");
         out.println(obj.toString());
         out.flush();
